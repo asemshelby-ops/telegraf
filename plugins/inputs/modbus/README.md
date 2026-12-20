@@ -401,10 +401,9 @@ plugin ordering. See [CONFIGURATION.md][CONFIGURATION.md] for more details.
 
 ## Notes
 
-You can debug Modbus connection issues by enabling `debug_connection`. To see
-those debug messages, Telegraf has to be started with debugging enabled
-(with the `--debug` option). Please be aware that connection tracing will
-produce a lot of messages and should __NOT__ be used in production environments.
+You can debug Modbus connection issues by setting `log_level = "trace"` on the
+plugin. Please be aware that connection tracing will produce a lot of messages
+and should __NOT__ be used in production environments.
 
 Please use `pause_after_connect` / `pause_between_requests` with care. Ensure
 the total gather time, including the pause(s), does not exceed the configured
@@ -422,7 +421,7 @@ Directly jump to the styles:
 
 - [original / register plugin style](#register-configuration-style)
 - [per-request style](#request-configuration-style)
-- [per-metrict style](#metric-configuration-style)
+- [per-metric style](#metric-configuration-style)
 
 ---
 
@@ -882,7 +881,7 @@ offset your `address` entries by minus one as it is very likely that there is
 confusion between memory and register addresses.
 
 If you see strange values, the `byte_order` might be wrong. You can either probe
-all combinations (`ABCD`, `CDBA`, `BADC` or `DCBA`) or set `byte_order="ABCD"
+all combinations (`ABCD`, `CDAB`, `BADC` or `DCBA`) or set `byte_order="ABCD"
 data_type="UINT32"` and use the resulting value(s) in an online converter like
 [this][online-converter]. This especially makes sense if you don't want to mess
 with the device, deal with 64-bit values and/or don't know the `data_type` of
