@@ -153,7 +153,7 @@ to use them.
   ## Client trace messages
   ## When set to true, and debug mode enabled in the agent settings, the MQTT
   ## client's messages are included in telegraf logs. These messages are very
-  ## noisey, but essential for debugging issues.
+  ## noisy, but essential for debugging issues.
   # client_trace = false
 
   ## Content encoding of the message payloads. The payload is decoded before
@@ -185,7 +185,7 @@ to use them.
   #   measurement = ""
   #   tags = ""
   #   fields = ""
-  ## Value supported is int, float, unit
+  ## Value supported is int, float, uint
   #   [inputs.mqtt_consumer.topic_parsing.types]
   #      key = type
 ```
@@ -271,7 +271,7 @@ The config:
 ```toml
 [[inputs.mqtt_consumer]]
     ....
-    topics = "/sensors/#"
+    topics = ["/sensors/#"]
     [[inputs.mqtt_consumer.topic_parsing]]
         measurement = "/measurement/_/_/_/_"
         tags = "/_/site/version/device_name/field"
